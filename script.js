@@ -1,96 +1,28 @@
-// Dark mode toggle functionality (guarded for missing element)
-const themeToggle = document.getElementById("theme-toggle");
-if (themeToggle) {
-  const themeIcon = themeToggle.querySelector("i");
-  const savedTheme = localStorage.getItem("theme");
-  const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
-  if (savedTheme === "dark" || (!savedTheme && prefersDarkScheme.matches)) {
-    document.body.classList.add("dark-mode");
-    themeIcon.classList.remove("fa-moon");
-    themeIcon.classList.add("fa-sun");
-  }
-  themeToggle.addEventListener("click", () => {
-    document.body.classList.toggle("dark-mode");
-    if (document.body.classList.contains("dark-mode")) {
-      themeIcon.classList.remove("fa-moon");
-      themeIcon.classList.add("fa-sun");
-      localStorage.setItem("theme", "dark");
-    } else {
-      themeIcon.classList.remove("fa-sun");
-      themeIcon.classList.add("fa-moon");
-      localStorage.setItem("theme", "light");
-    }
-  });
-}
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Scroll progress indicator
-window.addEventListener("scroll", () => {
-  const scrollProgress = document.getElementById("scroll-progress");
-  const scrollPosition = window.scrollY;
-  const documentHeight =
-    document.documentElement.scrollHeight - window.innerHeight;
-  const scrollPercentage = (scrollPosition / documentHeight) * 100;
-  scrollProgress.style.width = scrollPercentage + "%";
+const scrollProgress = document.getElementById("scroll-progress");
+const backToTop = document.getElementById("back-to-top");
+const navLinks = document.querySelectorAll(".nav-link");
+const sections = document.querySelectorAll("main section[id]");
 
-  // Back to top button visibility
-  const backToTop = document.getElementById("back-to-top");
-  if (scrollPosition > 300) {
-    backToTop.classList.add("visible");
-  } else {
-    backToTop.classList.remove("visible");
-  }
-});
-
-// Back to top functionality
-document.getElementById("back-to-top").addEventListener("click", () => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth",
-  });
-});
-
-// Smooth scrolling for anchor links
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", function (e) {
-    e.preventDefault();
-
-    const targetId = this.getAttribute("href");
-    const targetElement = document.querySelector(targetId);
-
-    if (targetElement) {
-      window.scrollTo({
-        top: targetElement.offsetTop - 80,
-        behavior: "smooth",
-      });
-
-      // Update active nav link
-      document.querySelectorAll(".nav-link").forEach((link) => {
-        link.classList.remove("active");
-      });
-      this.classList.add("active");
-    }
-  });
-});
-
-// Mobile menu toggle using .is-open class (guarded for missing elements)
 const mobileMenuBtn = document.querySelector(".mobile-menu-btn");
 const mobileNavDropdown = document.getElementById("mobile-nav-dropdown");
+
 if (mobileMenuBtn && mobileNavDropdown) {
-  mobileMenuBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
+  mobileMenuBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
     mobileNavDropdown.classList.toggle("is-open");
   });
-  // Hide dropdown when clicking outside
-  document.addEventListener("click", (e) => {
-    if (
-      mobileNavDropdown.classList.contains("is-open") &&
-      !mobileNavDropdown.contains(e.target) &&
-      !mobileMenuBtn.contains(e.target)
-    ) {
+
+  document.addEventListener("click", (event) => {
+    const clickedInsideMenu = mobileNavDropdown.contains(event.target);
+    const clickedMenuButton = mobileMenuBtn.contains(event.target);
+
+    if (!clickedInsideMenu && !clickedMenuButton) {
       mobileNavDropdown.classList.remove("is-open");
     }
   });
-  // Hide dropdown when a link inside it is clicked
+
   mobileNavDropdown.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
       mobileNavDropdown.classList.remove("is-open");
@@ -98,33 +30,92 @@ if (mobileMenuBtn && mobileNavDropdown) {
   });
 }
 
-// Project card animations (ensure .project-card class is present in HTML for this to work)
-const projectCards = document.querySelectorAll(".project-card");
-projectCards.forEach((card) => {
-  card.addEventListener("mouseenter", () => {
-    card.style.transform = "translateY(-4px)";
+function updateScrollUi() {
+  const scrollTop = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+
+  if (scrollProgress && maxScroll > 0) {
+    scrollProgress.style.width = `${(scrollTop / maxScroll) * 100}%`;
+  }
+
+  if (backToTop) {
+    backToTop.classList.toggle("visible", scrollTop > 340);
+  }
+}
+
+window.addEventListener("scroll", updateScrollUi, { passive: true });
+updateScrollUi();
+
+if (backToTop) {
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   });
-  card.addEventListener("mouseleave", () => {
-    card.style.transform = "translateY(0)";
+}
+
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", (event) => {
+    const targetSelector = anchor.getAttribute("href");
+    const targetElement = targetSelector ? document.querySelector(targetSelector) : null;
+
+    if (!targetElement) {
+      return;
+    }
+
+    event.preventDefault();
+    targetElement.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 });
 
-// Reveal-on-scroll animations with reduced motion respect
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!prefersReducedMotion) {
-  const toReveal = document.querySelectorAll(
-    ".hero-content, .hero-image, .section-header, .project-item, .experience-item, .skill-tag, .contact-card"
+if (sections.length && navLinks.length) {
+  const sectionObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        const currentId = entry.target.getAttribute("id");
+
+        navLinks.forEach((link) => {
+          const linkTarget = link.getAttribute("href")?.replace("#", "");
+          link.classList.toggle("active", linkTarget === currentId);
+        });
+      });
+    },
+    {
+      rootMargin: "-30% 0px -55% 0px",
+      threshold: 0.1,
+    }
   );
-  toReveal.forEach(el => el.classList.add('reveal'));
 
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
+  sections.forEach((section) => sectionObserver.observe(section));
+}
 
-  toReveal.forEach((el) => io.observe(el));
+if (!prefersReducedMotion) {
+  const revealTargets = document.querySelectorAll(
+    ".about-section h2, .about-text, .skill-group-card, .experience-item, .projects-section .section-header, .project-item, .contact-section .section-header, .contact-card"
+  );
+
+  revealTargets.forEach((element) => {
+    element.classList.add("reveal");
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) {
+          return;
+        }
+
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.16,
+      rootMargin: "0px 0px -6% 0px",
+    }
+  );
+
+  revealTargets.forEach((element) => revealObserver.observe(element));
 }
