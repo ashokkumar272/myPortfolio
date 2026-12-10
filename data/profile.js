@@ -22,7 +22,7 @@ export default {
     logo: "ASHOK", // text shown in the header
     role: "SDE | Backend developer",
     photo: "assets/profile.png",
-    resume: "assets/Resume.pdf",
+    resume: "assets/Ashok_Kumar_Resume.pdf",
     email: "ashokkumar.vg2@gmail.com",
     location: "Guntur, Andhra Pradesh, India",
     availability: "Available for opportunities", // null to hide the badge
@@ -48,35 +48,48 @@ export default {
 
   about: {
     paragraphs: [
-      "Computer Science undergraduate focused on backend engineering, system design, and AI. I build scalable systems, design efficient APIs, and enjoy solving performance-critical problems through clean, well-structured code.",
+      "Computer Science undergraduate at SRM University-AP with a 9.04/10 CGPA, focused on backend engineering, system design, and AI. I build scalable systems and efficient APIs, and enjoy solving performance-critical problems with clean, well-structured code.",
     ],
   },
 
   skills: [
-    { group: "Languages", icon: "fa-solid fa-code", items: ["Java", "JavaScript", "C++", "Python", "HTML/CSS"] },
-    { group: "Frameworks", icon: "fa-solid fa-layer-group", items: ["React.js", "Node.js", "Express.js", "Flask", "Tailwind CSS"] },
+    { group: "Languages", icon: "fa-solid fa-code", items: ["Java", "Python", "C++", "JavaScript", "TypeScript", "HTML/CSS", "SQL"] },
+    { group: "Frameworks", icon: "fa-solid fa-layer-group", items: ["React.js", "Node.js", "Express.js", "Flask", "Qt", "Tailwind CSS"] },
     {
       group: "Developer tools",
       icon: "fa-solid fa-screwdriver-wrench",
-      items: ["Linux", "Docker", "Git", "Postman", "Socket.IO", "RESTful APIs", "VS Code", "Copilot", "Azure"],
+      items: ["Linux", "Docker", "Git", "GitHub Actions", "Postman", "REST APIs", "Socket.IO", "VS Code", "Copilot"],
     },
     { group: "Libraries", icon: "fa-solid fa-book", items: ["Pandas", "NumPy", "Matplotlib", "Scikit-Learn"] },
-    { group: "Databases", icon: "fa-solid fa-database", items: ["MongoDB", "MySQL"] },
+    { group: "Databases", icon: "fa-solid fa-database", items: ["PostgreSQL", "MongoDB", "MySQL"] },
+    { group: "Cloud platforms", icon: "fa-solid fa-cloud", items: ["Microsoft Azure", "Azure OpenAI", "Oracle Cloud Infrastructure (OCI)", "AWS"] },
+    { group: "Core CS concepts", icon: "fa-solid fa-diagram-project", items: ["Data Structures & Algorithms", "OOP", "DBMS/RDBMS", "Multithreading", "System Design", "Software Engineering"] },
+    {
+      group: "Certifications",
+      icon: "fa-solid fa-certificate",
+      items: ["Oracle Certified Professional: Java SE 17 Developer", "Oracle Cloud Infrastructure Architect Associate", "AWS Educate: Machine Learning Foundations", "AWS Educate: Cloud 101"],
+    },
   ],
 
   experience: [
+    {
+      role: "Software Development Engineer (SDE) Intern",
+      org: "Autodesk",
+      period: "July 2026–December 2026",
+      description:
+        "Engineered Autodesk Fusion licensing diagnostics in C++, owning core functionality through end-to-end delivery. Built rule-based diagnostics that analyzed application caches, logs, and account data with 90%+ detection accuracy, enabling automated recovery. Integrated Qt interfaces with diagnostic workflows and one-click support reporting to eliminate manual log collection and streamline issue investigation.",
+    },
     {
       role: "Software engineering intern",
       org: "Edubot Technologies",
       period: "May 2025–July 2025",
       description:
-        "Built and deployed full-stack features using React, Flask, and REST APIs. Worked on backend logic, database design, and API integration. Collaborated with cross-functional teams to deliver production-ready features.",
+        "Built and owned FinLogix, a full-stack personal finance platform using React, TypeScript, Flask, and PostgreSQL. Implemented transaction tracking, analytics, JWT authentication, and AI-powered financial insights. Designed REST APIs and optimized PostgreSQL queries to maintain sub-200 ms response times under concurrent load.",
     },
     {
       role: "Member",
       org: "NextTech Lab",
-      period: "September 2023–Present",
-      current: true,
+      period: "September 2023–September 2025",
       description:
         "Actively involved in peer-driven learning and technical problem solving. Worked on multiple full-stack and backend-focused projects. Participated in technical discussions, code reviews, and collaborative development.",
     },
@@ -89,7 +102,7 @@ export default {
       period: "August 2023–May 2027",
       current: true,
       description:
-        "Pursuing a strong foundation in core computer science, including data structures and algorithms, object-oriented programming, database management systems, operating systems, and cloud fundamentals. Applied these concepts through hands-on projects in full-stack development, backend engineering, and AI-driven applications.",
+        "Pursuing a B.Tech in Computer Science with a 9.04/10 CGPA. Building a strong foundation in data structures and algorithms, object-oriented programming, DBMS, system design, and software engineering, with hands-on work in backend, full-stack, and AI applications.",
     },
   ],
 
@@ -103,8 +116,8 @@ export default {
       image: "assets/chatServer.png",
       category: ["Backend"],
       description:
-        "High-performance Java-based chat server supporting concurrent clients using multithreading and socket programming. Designed for scalability, low latency, and efficient message handling.",
-      tags: ["Java", "Socket programming", "Multithreading", "TCP/IP"],
+        "Engineered a Java chat server that handles 120+ simultaneous clients with thread pools and non-blocking TCP/IP sockets. Thread-safe messaging reduced delivery latency by 35%, while a modular command-dispatch protocol cut new-feature integration time by 40%.",
+      tags: ["Java", "Socket programming", "Multithreading", "Thread pools", "TCP/IP", "OOP"],
       demo: null,
       source: "https://github.com/ashokkumar272/Multithreaded-Chat-Server",
     },
@@ -113,8 +126,8 @@ export default {
       image: "assets/calmify.png",
       category: ["AI", "Full stack"],
       description:
-        "AI-powered mental health platform with real-time communication and crisis detection. Integrated Azure OpenAI for intelligent responses and real-time Socket.IO communication.",
-      tags: ["React", "Node.js", "MongoDB", "Azure OpenAI", "Socket.IO", "Tailwind CSS", "JWT"],
+        "Built a full-stack mental wellness platform with an AI triage chatbot integrating PHQ-9 assessments and directing users to appropriate care 3x faster than manual intake. AES-256 encrypted chat, JWT-based role access, and a multilingual resource library reduced crisis-resource access time by 40%.",
+      tags: ["React.js", "Node.js", "MongoDB", "Azure OpenAI", "Socket.IO", "AES-256", "JWT/RBAC"],
       demo: "https://calmify-frontend-363o.onrender.com/",
       source: "https://github.com/ashokkumar272/Calmify",
     },
@@ -141,8 +154,8 @@ export default {
       title: "RunDown – AI task manager",
       image: "assets/rundown.png",
       category: ["AI", "Backend"],
-      description: "AI-powered task manager with natural language input, scheduling automation, and calendar integration.",
-      tags: ["Flask", "Google APIs", "NLP", "Python"],
+      description: "Built an AI productivity assistant with Gemini and natural-language task extraction from Gmail and Google Calendar. OAuth 2.0 integrations automated scheduling, reached 90%+ deadline interpretation accuracy, and improved measured user productivity by 30%; adopted by 20+ beta testers within two weeks.",
+      tags: ["Python", "Flask", "Gemini API", "Google Calendar/Gmail APIs", "Natural language processing", "OAuth 2.0"],
       demo: "https://rundown-sx8n.onrender.com/",
       source: "https://github.com/ashokkumar272/RunDown.git",
     },
@@ -150,8 +163,8 @@ export default {
       title: "FinLogix – Personal finance manager",
       image: "assets/finlogix.png",
       category: ["Full stack"],
-      description: "A full-stack financial tracking application with expense analysis and budgeting features.",
-      tags: ["React", "Flask", "MongoDB"],
+      description: "Full-stack personal finance platform with transaction tracking, dashboard analytics, JWT authentication, and AI-powered financial insights. Optimized PostgreSQL query patterns to maintain sub-200 ms response times under concurrent load.",
+      tags: ["React", "TypeScript", "Flask", "PostgreSQL", "JWT", "REST APIs"],
       demo: "https://fin-logix.vercel.app",
       source: "https://github.com/ashokkumar272/Finlogix",
     },
